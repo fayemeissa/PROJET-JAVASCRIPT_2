@@ -1,0 +1,288 @@
+/************************************
+ * 1) FONCTIONS SUR LES CHAINES DE CARACTÈRES
+ ************************************/
+
+/*
+  Fonction : inverse_chaine_caractere
+  Rôle : prendre une phrase ou un mot (str)
+         et renvoyer cette chaîne écrite à l'enverse
+
+  Exemple :
+    "bonjour" -> "ruojnob"
+*/
+function inverseChaineCaractere(str) {
+  // On crée une nouvelle chaîne vide qui va contenir le résultat
+  var inverse = "";
+
+  // On part de la fin de la chaîne jusqu'au début
+  for (var i = str.length - 1; i >= 0; i--) {
+    // On ajoute chaque caractère à la fin de "inverse"
+    inverse = inverse + str[i];
+  }
+
+  // On renvoie la chaîne inversée
+  return inverse;
+}
+
+/*
+  Fonction : comptage_caractere
+  Rôle : compter le nombre de caractères dans une chaîne.
+
+  Exemple :
+    "hello" -> 5
+*/
+function comptageCaractere(str) {
+  // La propriété .length donne la longueur de la chaîne
+  return str.length;
+}
+
+/*
+  Fonction : mettre_en_majuscule
+  Rôle : mettre en majuscule la première lettre de chaque mot
+         dans une phrase.
+
+  Exemple :
+    "bonjour tout le monde" -> "Bonjour Tout Le Monde"
+*/
+function mettreEnMajuscule(phrase) {
+  // On sépare la phrase en mots à chaque espace
+  var words = phrase.split(" ");
+
+  // On parcourt chaque mot et on le modifie
+  for (var i = 0; i < words.length; i++) {
+    var word = words[i];
+
+    if (word.length > 0) {
+      // Première lettre en majuscule
+      var premiere_lettre = word.charAt(0).toUpperCase();
+      // Le reste du mot (sans changement)
+      var reste_phrase = word.slice(1);
+
+      // On reconstruit le mot
+      words[i] = premiere_lettre + reste_phrase;
+    }
+  }
+
+  // On rejoint tous les mots avec des espaces pour reformer la phrase
+  var resultat = words.join(" ");
+  return resultat;
+}
+
+
+/************************************
+ * 2) FONCTIONS SUR LES TABLEAUX
+ ************************************/
+
+/*
+  Fonction : recherche_tableau_max
+  Rôle : trouver la valeur la plus grande dans un tableau de nombres.
+
+  Exemple :
+    [3, 10, 7] -> 10
+*/
+function rechercheTableau_max(arr) {
+  // On suppose au départ que le maximum est le premier élément
+  var max = arr[0];
+
+  // On parcourt le tableau
+  for (var i = 1; i < arr.length; i++) {
+    // Si on trouve un nombre plus grand que le max actuel
+    if (arr[i] > max) {
+      // On met à jour le max
+      max = arr[i];
+    }
+  }
+
+  // On renvoie la plus grande valeur
+  return max;
+}
+
+/*
+  Fonction : recherche_tableau_min
+  Rôle : trouver la valeur la plus petite dans un tableau de nombres.
+
+  Exemple :
+    [3, 10, 7] -> 3
+*/
+function rechercheTableau_min(arr) {
+  // On suppose au départ que le minimum est le premier élément
+  var min = arr[0];
+
+  // On parcourt le tableau
+  for (var i = 1; i < arr.length; i++) {
+    // Si on trouve un nombre plus petit que le min actuel
+    if (arr[i] < min) {
+      // On met à jour le min
+      min = arr[i];
+    }
+  }
+
+  // On renvoie la plus petite valeur
+  return min;
+}
+
+/*
+  Fonction : sommeTableau
+  Rôle : calculer la somme de tous les nombres dans un tableau.
+
+  Exemple :
+    [1, 2, 3] -> 6
+*/
+function sommeTableau(arr) {
+  // On crée une variable pour stocker la somme
+  var sum = 0;
+
+  // On ajoute chaque élément du tableau à la somme
+  for (var i = 0; i < arr.length; i++) {
+    sum = sum + arr[i];
+  }
+
+  // On renvoie le total
+  return sum;
+}
+
+/*
+  Fonction : filterGreaterThan
+  Rôle : filtrer un tableau pour garder uniquement
+         les nombres STRICTEMENT plus grands qu'une valeur donnée.
+
+  C'est un exemple simple de "filtrage" avec une condition.
+
+  Exemple :
+    arr = [5, 12, 20, 3], limite = 10
+    -> [12, 20]
+*/
+function filterGreaterThan(arr, limit) {
+  // Nouveau tableau pour stocker les éléments filtrés
+  var filtered = [];
+
+  // On parcourt le tableau de départ
+  for (var i = 0; i < arr.length; i++) {
+    // Condition : on garde seulement les nombres > limit
+    if (arr[i] > limit) {
+      // On ajoute l'élément au nouveau tableau
+      filtered.push(arr[i]);
+    }
+  }
+
+  // On renvoie le tableau filtré
+  return filtered;
+}
+
+
+/************************************
+ * 3) FONCTIONS MATHÉMATIQUES
+ ************************************/
+
+/*
+  Fonction : factorial
+  Rôle : calculer la factorielle d'un nombre n.
+
+  Rappel :
+    - Factorielle de 0 = 1
+    - Factorielle de 5 = 5 * 4 * 3 * 2 * 1 = 120
+
+  On suppose ici que n est un entier >= 0.
+*/
+function factorial(n) {
+  // Cas particulier : 0! = 1
+  if (n === 0) {
+    return 1;
+  }
+
+  // On commence la multiplication à 1
+  var result = 1;
+
+  // On multiplie result par chaque nombre de 1 à n
+  for (var i = 1; i <= n; i++) {
+    result = result * i;
+  }
+
+  // On renvoie la factorielle
+  return result;
+}
+
+/*
+  Fonction : isPrime
+  Rôle : vérifier si un nombre est premier.
+
+  Un nombre premier :
+    - est plus grand ou égal à 2
+    - n'a pas d'autre diviseur que 1 et lui-même
+
+  Exemple :
+    2 -> vrai
+    3 -> vrai
+    4 -> faux (divisible par 2)
+*/
+function isPrime(num) {
+  // Les nombres plus petits que 2 ne sont pas premiers
+  if (num < 2) {
+    return false;
+  }
+
+  // On teste tous les diviseurs possibles de 2 jusqu'à racine carrée de num
+  // (c'est une petite optimisation simple)
+  for (var i = 2; i <= Math.sqrt(num); i++) {
+    // Si num est divisible par i, alors il n'est pas premier
+    if (num % i === 0) {
+      return false;
+    }
+  }
+
+  // Si on n'a trouvé aucun diviseur, le nombre est premier
+  return true;
+}
+
+/*
+  Fonction : fibonacci
+  Rôle : générer les n premiers termes de la suite de Fibonacci.
+
+  Rappel de la suite de Fibonacci :
+    - Le premier terme : 0
+    - Le deuxième terme : 1
+    - Chaque terme suivant = somme des deux précédents
+
+  Exemple (n = 6) :
+    [0, 1, 1, 2, 3, 5]
+*/
+function fibonacci(n) {
+  // Tableau qui va contenir la suite
+  var seq = [];
+
+  // Cas où on demande au moins 1 terme
+  if (n >= 1) {
+    seq.push(0); // premier terme
+  }
+
+  // Cas où on demande au moins 2 termes
+  if (n >= 2) {
+    seq.push(1); // deuxième terme
+  }
+
+  // On complète la suite jusqu'à atteindre n termes
+  for (var i = 2; i < n; i++) {
+    // Chaque nouveau terme = somme des deux précédents
+    var next = seq[i - 1] + seq[i - 2];
+    seq.push(next);
+  }
+
+  // On renvoie le tableau contenant la suite
+  return seq;
+}
+
+
+/************************************
+ * EXEMPLES D'UTILISATION (TU PEUX TESTER DANS LA CONSOLE)
+ ************************************/
+
+// console.log(reverseString("bonjour"));
+// console.log(countCharacters("hello"));
+// console.log(capitalizeWords("bonjour tout le monde"));
+// console.log(findMax([3, 10, 7]));
+// console.log(findMin([3, 10, 7]));
+// console.log(sumArray([1, 2, 3, 4]));
+// console.log(filterGreaterThan([5, 12, 20, 3], 10));
+// console.log(factorial(5));
+// console.log(isPrime(7));
+// console.log(fibonacci(10));
